@@ -4,3 +4,7 @@ work/*.wav
 out/*.mp4
 node_modules/
 work/*.log
+analysis/*/frames/
+analysis/*/cuts/
+analysis/strips/
+analysis/*.log

@@ -1,0 +1,7 @@
+== volumedetect
+[Parsed_volumedetect_0 @ 0x556475480640] mean_volume: -17.1 dB
+[Parsed_volumedetect_0 @ 0x556475480640] max_volume: -1.7 dB
+== ebur128
+[Parsed_ebur128_0 @ 0x5565e5298640] t: 66.9       TARGET:-23 LUFS    M: -15.4 S: -12.8     I: -14.3 LUFS       LRA:   2.8 LU
+    I:         -14.3 LUFS
+    LRA:         2.8 LU
