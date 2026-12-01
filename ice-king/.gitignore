@@ -1,0 +1,9 @@
+node_modules/
+out/
+renders/
+*.log
+audio/music.wav
+audio/sfx.wav
+audio/*_mixed.wav
+dev/*.png
+.hyperframes/

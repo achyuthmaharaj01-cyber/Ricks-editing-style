@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="./lib/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js"}}</script>
+<style>
+@font-face{font-family:'PoppinsX';src:url('./assets/fonts/poppins-latin-800-normal.woff2') format('woff2');font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;right:0;top:1290px;text-align:center;font-family:'PoppinsX',sans-serif;font-weight:800;font-size:76px;line-height:1;color:#fff;letter-spacing:-.5px;
+  -webkit-text-stroke:13px #000;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.35);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="55.53" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <audio id="mix" class="clip" data-start="0" data-duration="55.53" data-track-index="2" data-volume="1" src="./audio/mix.wav"></audio>
+  <!-- CAPTIONS -->
+  <div id="cap-000" class="cap clip" data-start="0.250" data-duration="1.254" data-track-index="1">In 1806,</div>
+  <div id="cap-001" class="cap clip" data-start="1.504" data-duration="0.470" data-track-index="1">a man</div>
+  <div id="cap-002" class="cap clip" data-start="1.974" data-duration="0.704" data-track-index="1">from Boston</div>
+  <div id="cap-003" class="cap clip" data-start="2.678" data-duration="0.469" data-track-index="1">tried to</div>
+  <div id="cap-004" class="cap clip" data-start="3.147" data-duration="0.790" data-track-index="1">sell ice…</div>
+  <div id="cap-005" class="cap clip" data-start="3.937" data-duration="0.370" data-track-index="1">to the</div>
+  <div id="cap-006" class="cap clip" data-start="4.307" data-duration="0.854" data-track-index="1">Caribbean.</div>
+  <div id="cap-007" class="cap clip" data-start="5.361" data-duration="0.580" data-track-index="1">Everyone</div>
+  <div id="cap-008" class="cap clip" data-start="5.941" data-duration="0.687" data-track-index="1">laughed.</div>
+  <div id="cap-009" class="cap clip" data-start="6.828" data-duration="0.605" data-track-index="1">Frederic</div>
+  <div id="cap-010" class="cap clip" data-start="7.433" data-duration="0.604" data-track-index="1">Tudor&#x27;s plan</div>
+  <div id="cap-011" class="cap clip" data-start="8.037" data-duration="0.403" data-track-index="1">sounded</div>
+  <div id="cap-012" class="cap clip" data-start="8.440" data-duration="0.662" data-track-index="1">insane:</div>
+  <div id="cap-013" class="cap clip" data-start="9.102" data-duration="0.719" data-track-index="1">cut frozen</div>
+  <div id="cap-014" class="cap clip" data-start="9.821" data-duration="0.479" data-track-index="1">blocks out</div>
+  <div id="cap-015" class="cap clip" data-start="10.300" data-duration="0.478" data-track-index="1">of New</div>
+  <div id="cap-016" class="cap clip" data-start="10.778" data-duration="0.879" data-track-index="1">England ponds,</div>
+  <div id="cap-017" class="cap clip" data-start="11.657" data-duration="0.425" data-track-index="1">and sail</div>
+  <div id="cap-018" class="cap clip" data-start="12.082" data-duration="0.425" data-track-index="1">them two</div>
+  <div id="cap-019" class="cap clip" data-start="12.507" data-duration="0.850" data-track-index="1">thousand miles</div>
+  <div id="cap-020" class="cap clip" data-start="13.357" data-duration="0.637" data-track-index="1">into the</div>
+  <div id="cap-021" class="cap clip" data-start="13.994" data-duration="0.725" data-track-index="1">tropics.</div>
+  <div id="cap-022" class="cap clip" data-start="14.919" data-duration="0.542" data-track-index="1">No captain</div>
+  <div id="cap-023" class="cap clip" data-start="15.461" data-duration="0.543" data-track-index="1">would carry</div>
+  <div id="cap-024" class="cap clip" data-start="16.004" data-duration="0.440" data-track-index="1">it.</div>
+  <div id="cap-025" class="cap clip" data-start="16.444" data-duration="0.424" data-track-index="1">So he</div>
+  <div id="cap-026" class="cap clip" data-start="16.868" data-duration="0.424" data-track-index="1">bought his</div>
+  <div id="cap-027" class="cap clip" data-start="17.292" data-duration="0.724" data-track-index="1">own ship.</div>
+  <div id="cap-028" class="cap clip" data-start="18.216" data-duration="0.612" data-track-index="1">He reached</div>
+  <div id="cap-029" class="cap clip" data-start="18.828" data-duration="0.611" data-track-index="1">Martinique</div>
+  <div id="cap-030" class="cap clip" data-start="19.439" data-duration="0.408" data-track-index="1">with a</div>
+  <div id="cap-031" class="cap clip" data-start="19.847" data-duration="0.612" data-track-index="1">hundred and</div>
+  <div id="cap-032" class="cap clip" data-start="20.459" data-duration="0.611" data-track-index="1">thirty tons</div>
+  <div id="cap-033" class="cap clip" data-start="21.070" data-duration="0.568" data-track-index="1">of ice,</div>
+  <div id="cap-034" class="cap clip" data-start="21.638" data-duration="0.683" data-track-index="1">and nobody</div>
+  <div id="cap-035" class="cap clip" data-start="22.321" data-duration="0.813" data-track-index="1">wanted it.</div>
+  <div id="cap-036" class="cap clip" data-start="23.334" data-duration="0.441" data-track-index="1">They had</div>
+  <div id="cap-037" class="cap clip" data-start="23.775" data-duration="0.661" data-track-index="1">never seen</div>
+  <div id="cap-038" class="cap clip" data-start="24.436" data-duration="0.481" data-track-index="1">ice.</div>
+  <div id="cap-039" class="cap clip" data-start="24.917" data-duration="0.479" data-track-index="1">Most of</div>
+  <div id="cap-040" class="cap clip" data-start="25.396" data-duration="0.720" data-track-index="1">it melted</div>
+  <div id="cap-041" class="cap clip" data-start="26.116" data-duration="0.479" data-track-index="1">right on</div>
+  <div id="cap-042" class="cap clip" data-start="26.595" data-duration="0.779" data-track-index="1">the dock.</div>
+  <div id="cap-043" class="cap clip" data-start="27.574" data-duration="0.600" data-track-index="1">He went</div>
+  <div id="cap-044" class="cap clip" data-start="28.174" data-duration="0.559" data-track-index="1">broke.</div>
+  <div id="cap-045" class="cap clip" data-start="28.733" data-duration="0.550" data-track-index="1">He even</div>
+  <div id="cap-046" class="cap clip" data-start="29.283" data-duration="0.550" data-track-index="1">landed in</div>
+  <div id="cap-047" class="cap clip" data-start="29.833" data-duration="0.367" data-track-index="1">debtors&#x27;</div>
+  <div id="cap-048" class="cap clip" data-start="30.200" data-duration="0.667" data-track-index="1">prison.</div>
+  <div id="cap-049" class="cap clip" data-start="31.067" data-duration="0.351" data-track-index="1">But he</div>
+  <div id="cap-050" class="cap clip" data-start="31.418" data-duration="0.176" data-track-index="1">kept</div>
+  <div id="cap-051" class="cap clip" data-start="31.594" data-duration="1.038" data-track-index="1">experimenting,</div>
+  <div id="cap-052" class="cap clip" data-start="32.632" data-duration="0.602" data-track-index="1">until he</div>
+  <div id="cap-053" class="cap clip" data-start="33.234" data-duration="0.402" data-track-index="1">found the</div>
+  <div id="cap-054" class="cap clip" data-start="33.636" data-duration="0.461" data-track-index="1">trick:</div>
+  <div id="cap-055" class="cap clip" data-start="34.097" data-duration="0.922" data-track-index="1">sawdust.</div>
+  <div id="cap-056" class="cap clip" data-start="35.219" data-duration="0.618" data-track-index="1">Packed in</div>
+  <div id="cap-057" class="cap clip" data-start="35.837" data-duration="0.571" data-track-index="1">sawdust,</div>
+  <div id="cap-058" class="cap clip" data-start="36.408" data-duration="0.388" data-track-index="1">the ice</div>
+  <div id="cap-059" class="cap clip" data-start="36.796" data-duration="1.227" data-track-index="1">barely melted.</div>
+  <div id="cap-060" class="cap clip" data-start="38.023" data-duration="0.613" data-track-index="1">And sawmills</div>
+  <div id="cap-061" class="cap clip" data-start="38.636" data-duration="0.612" data-track-index="1">were throwing</div>
+  <div id="cap-062" class="cap clip" data-start="39.248" data-duration="0.613" data-track-index="1">it away</div>
+  <div id="cap-063" class="cap clip" data-start="39.861" data-duration="0.708" data-track-index="1">for free.</div>
+  <div id="cap-064" class="cap clip" data-start="40.769" data-duration="0.374" data-track-index="1">Then he</div>
+  <div id="cap-065" class="cap clip" data-start="41.143" data-duration="0.373" data-track-index="1">made the</div>
+  <div id="cap-066" class="cap clip" data-start="41.516" data-duration="0.560" data-track-index="1">tropics want</div>
+  <div id="cap-067" class="cap clip" data-start="42.076" data-duration="0.447" data-track-index="1">it.</div>
+  <div id="cap-068" class="cap clip" data-start="42.523" data-duration="0.642" data-track-index="1">He handed</div>
+  <div id="cap-069" class="cap clip" data-start="43.165" data-duration="0.855" data-track-index="1">out ice-cold</div>
+  <div id="cap-070" class="cap clip" data-start="44.020" data-duration="0.428" data-track-index="1">drinks for</div>
+  <div id="cap-071" class="cap clip" data-start="44.448" data-duration="0.374" data-track-index="1">free,</div>
+  <div id="cap-072" class="cap clip" data-start="44.822" data-duration="0.996" data-track-index="1">until nobody</div>
+  <div id="cap-073" class="cap clip" data-start="45.818" data-duration="0.398" data-track-index="1">could go</div>
+  <div id="cap-074" class="cap clip" data-start="46.216" data-duration="0.398" data-track-index="1">back to</div>
+  <div id="cap-075" class="cap clip" data-start="46.614" data-duration="0.897" data-track-index="1">warm ones.</div>
+  <div id="cap-076" class="cap clip" data-start="47.711" data-duration="1.059" data-track-index="1">Decades later,</div>
+  <div id="cap-077" class="cap clip" data-start="48.770" data-duration="0.395" data-track-index="1">his ice</div>
+  <div id="cap-078" class="cap clip" data-start="49.165" data-duration="0.592" data-track-index="1">was sailing</div>
+  <div id="cap-079" class="cap clip" data-start="49.757" data-duration="0.395" data-track-index="1">all the</div>
+  <div id="cap-080" class="cap clip" data-start="50.152" data-duration="0.395" data-track-index="1">way to</div>
+  <div id="cap-081" class="cap clip" data-start="50.547" data-duration="0.655" data-track-index="1">India.</div>
+  <div id="cap-082" class="cap clip" data-start="51.202" data-duration="0.775" data-track-index="1">Boston called</div>
+  <div id="cap-083" class="cap clip" data-start="51.977" data-duration="0.841" data-track-index="1">him crazy.</div>
+  <div id="cap-084" class="cap clip" data-start="52.818" data-duration="0.807" data-track-index="1">History calls</div>
+  <div id="cap-085" class="cap clip" data-start="53.625" data-duration="0.403" data-track-index="1">him the</div>
+  <div id="cap-086" class="cap clip" data-start="54.028" data-duration="0.803" data-track-index="1">Ice King.</div>
+  <!-- /CAPTIONS -->
+</div>
+<script>window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 55.53 }, 0); window.__timelines["main"] = tl;</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

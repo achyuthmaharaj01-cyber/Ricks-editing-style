@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../lib/three/three.module.js"}}</script>
+<style>body{margin:0;background:#7a8a9a}canvas{width:300px;display:inline-block}</style></head><body><div id="o"></div>
+<script type="module">
+import { Character, SPECS } from '../src/cast.js';
+const list=[['tudor','smug',{itemR:'palmCard',handR:[170,380]}],['tudor','sparkle',{}],['merchant1','laugh',{handL:[-60,560],handR:[260,420]}],['merchant2','laugh',{}],['merchant3','deadpan',{}],['merchant4','shock',{}],['captain','refuse',{handL:[60,520],handR:[-60,540]}],['local1','curious',{}],['local2','bliss',{itemR:'glass',handR:[120,520]}],['local3','disgust',{itemR:'mug',handR:[120,520]}],['kid','wince',{}],['worker','grin',{itemR:'shovel',handR:[160,560]}],['tudor','sad',{tilt:-6}],['tudor','worried',{}],['local4','cheer',{handL:[-200,250],handR:[200,250]}],['tudor','proud',{hat:'crown',glint:1}]];
+for(const [k,e,p] of list){ const c=new Character(SPECS[k],{res:.5}); c.draw({expr:e,...p}); document.getElementById('o').appendChild(c.cv); }
+window.ready=true;
+</script></body></html>
