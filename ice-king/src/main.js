@@ -57,7 +57,8 @@ export function renderAt(t) {
     const ra = renderShot(0, A, t), rb = renderShot(1, B, t);
     const K = { dissolve: 0, whip: 1, ice: 2, wipe: 3, ripple: 4 }[tr.kind] ?? 0;
     const blurA = tr.kind === 'whip' ? (tr.amt ?? .14) * smooth(p * 1.6) : 0, blurB = tr.kind === 'whip' ? (tr.amt ?? .14) * (1 - smooth(p * 1.6 - .6)) : 0;
-    const grade = {}; for (const k of new Set([...Object.keys(ra.grade), ...Object.keys(rb.grade)])) { const x = ra.grade[k], y = rb.grade[k]; grade[k] = Array.isArray(x ?? y) ? (x || y).map((v, i) => (x ? x[i] : 0) * (1 - p) + (y ? y[i] : 0) * p) : ((x ?? 1) * (1 - p) + (y ?? 1) * p); }
+    const DEF = { exposure: 1, bloom: .45, vig: .3, sat: 1.06, contrast: 1.1, thr: 1.25, lift: [0, 0, 0], gain: [1, 1, 1] };
+    const grade = {}; for (const k of new Set([...Object.keys(ra.grade), ...Object.keys(rb.grade)])) { const x = ra.grade[k] ?? DEF[k], y = rb.grade[k] ?? DEF[k]; grade[k] = Array.isArray(x) ? x.map((v, i) => v * (1 - p) + y[i] * p) : x * (1 - p) + y * p; }
     engine.composite({ a: ra.tex, b: rb.tex, p, kind: K, dir: tr.dir || [1, 0], blurA, blurB, seed: tr.seed || 1, grade, frame });
   }
 }

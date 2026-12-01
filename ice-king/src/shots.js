@@ -31,17 +31,17 @@ const W1 = {
     { t: 3.3, pos: [1.25, .9, 4.6], look: [.05, 1.3, 2.2], fov: 46, ap: .5, e: E.inOutS },
     { t: 5.05, pos: [1.05, .88, 4.2], look: [.0, 1.32, 2.2], fov: 44, ap: .5, e: E.inOut },
     // whip-pan left to the west bank (merchants)
-    { t: 5.45, pos: [1.2, 1.15, 4.9], look: [-11.8, 1.3, 3.7], fov: 30, ap: .3, e: E.outExpo },
+    { t: 5.5, pos: [1.2, 1.15, 4.9], look: [-11.8, 1.3, 3.7], fov: 30, ap: .3, e: E.inOutS },
     { t: 6.7, pos: [.6, 1.12, 4.7], look: [-11.8, 1.3, 3.7], fov: 27, ap: .3, e: E.linear },
     // whip back right to Tudor sawing
-    { t: 7.1, pos: [1.9, 1.05, 4.8], look: [.45, 1.0, 2.6], fov: 40, ap: .55, e: E.outExpo },
+    { t: 7.15, pos: [1.9, 1.05, 4.8], look: [.45, 1.0, 2.6], fov: 40, ap: .55, e: E.inOutS },
     { t: 9.0, pos: [1.75, .95, 4.45], look: [.5, .95, 2.65], fov: 38, ap: .55, e: E.inOut },
     { t: 11.5, pos: [1.6, .7, 4.95], look: [.7, .55, 2.9], fov: 36, ap: .6, e: E.inOut },
     // block glides at the lens; camera drops to ice level
     { t: 13.2, pos: [1.15, .34, 7.4], look: [.9, .28, 4.0], fov: 34, ap: .8, e: E.inOut },
     { t: 14.75, pos: [1.0, .28, 7.75], look: [.95, .25, 6.0], fov: 32, ap: .9, e: E.in },
   ]),
-  blur: blur([[5.05, 5.5, .16, [1, 0]], [6.7, 7.15, .16, [-1, 0]]]),
+  blur: blur([[5.05, 5.5, .2, [1, 0]], [6.7, 7.15, .2, [-1, 0]]]),
   grade: () => ({ exposure: 1.05, bloom: .5, sat: 1.08, gain: [1.02, 1, .98] }),
   act(t, S) {
     const C = S.chars, td = C.tudor;
