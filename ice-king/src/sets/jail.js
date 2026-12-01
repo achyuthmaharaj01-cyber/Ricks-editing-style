@@ -42,7 +42,7 @@ export function buildJail(engine) {
   add(scene, new THREE.PlaneGeometry(.8, .4), new THREE.MeshStandardMaterial({ map: tally, transparent: true, depthWrite: false }), [-W / 2 + .21, 1.6, .2], { rot: [0, Math.PI / 2, 0], cast: false });
   // floor puddle (reflective)
   const pud = ctex('jpud', 256, 256, (c, w, h) => { c.fillStyle = '#fff'; c.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.283, d = 95 + Math.sin(a * 3) * 14 + Math.sin(a * 7) * 6; i ? c.lineTo(128 + Math.cos(a) * d, 128 + Math.sin(a) * d) : c.moveTo(128 + Math.cos(a) * d, 128 + Math.sin(a) * d); } c.fill(); });
-  add(scene, new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshPhysicalMaterial({ color: '#1a2a40', roughness: .02, clearcoat: 1, alphaMap: pud, transparent: true, envMapIntensity: 3 }), [1.0, .004, 1.35], { rot: [-Math.PI / 2, 0, 0], cast: false });
+  add(scene, new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshPhysicalMaterial({ color: '#6f90c8', roughness: .03, clearcoat: 1, alphaMap: pud, transparent: true, envMapIntensity: 3, emissive: '#5a7ab8', emissiveIntensity: .55 }), [1.0, .004, 1.35], { rot: [-Math.PI / 2, 0, 0], cast: false });
   // lights: moon key through window
   const moon = new THREE.SpotLight('#9fb8ff', 120, 14, .38, .5, 1.2); moon.position.set(.4, wy + .3, -D / 2 - 2.2); moon.target.position.set(-.2, 0, .8); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -.0005; moon.shadow.radius = 3; scene.add(moon, moon.target);
   hemi(scene, '#3a4260', '#2a2018', .5);

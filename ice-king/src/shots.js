@@ -122,7 +122,7 @@ const B1 = {
 // =====================================================================
 const STK = [-1.6, .9, -2.2];
 const M1 = {
-  id: 'M1', set: 'martinique', variant: 'noon', t0: 18.2, t1: 27.75,
+  id: 'M1', set: 'martinique', variant: 'noon', t0: 18.2, t1: 27.9,
   cam: camKeys([
     { t: 18.2, pos: [2.2, 17, 3.6], look: [2.4, 40, 10], fov: 55, ap: 0 },
     { t: 18.95, pos: [2.0, 13, 4.2], look: [1.8, 20, 9], fov: 52, ap: 0, e: E.linear },
@@ -136,6 +136,7 @@ const M1 = {
     { t: 26.5, pos: [.6, 3.7, 2.4], look: [-1.3, .9, -1.5], fov: 42, ap: .2, e: E.inOut },
     // tilt down into the puddle
     { t: 27.75, pos: [-1.2, 1.25, -.55], look: [-1.25, .9, -.75], fov: 40, ap: .3, e: E.in },
+    { t: 27.9, pos: [-1.2, 1.15, -.6], look: [-1.25, .9, -.75], fov: 39, ap: .3, e: E.linear },
   ]),
   grade: (t) => ({ exposure: 1.0, bloom: .5, sat: 1.1, contrast: 1.08 }),
   act(t, S) {
@@ -184,8 +185,9 @@ const M1 = {
 // J1: S7 debtors' prison — rise from the floor puddle, pockets out, push to the window
 // =====================================================================
 const J1 = {
-  id: 'J1', set: 'jail', t0: 27.35, t1: 31.3,
+  id: 'J1', set: 'jail', t0: 27.2, t1: 31.3,
   cam: camKeys([
+    { t: 27.2, pos: [1.0, .5, 1.42], look: [1.0, 0, 1.35], fov: 44, ap: .2 },
     { t: 27.35, pos: [1.0, .55, 1.45], look: [1.0, 0, 1.35], fov: 44, ap: .2 },
     { t: 27.9, pos: [1.05, .75, 1.75], look: [.8, .3, 1.1], fov: 44, ap: .3, e: E.linear },
     { t: 28.9, pos: [.9, 1.25, 2.3], look: [-.15, 1.15, .1], fov: 42, ap: .5, e: E.inOutS },
@@ -385,7 +387,7 @@ export const SHOTS = [W1, B1, M1, J1, I1, W2, M2, G1, W3, M3];
 export const TRANS = [
   { a: 'W1', b: 'B1', t0: 14.2, t1: 14.75, kind: 'ice', seed: 3 },
   { a: 'B1', b: 'M1', t0: 18.2, t1: 18.95, kind: 'dissolve' },
-  { a: 'M1', b: 'J1', t0: 27.35, t1: 27.75, kind: 'ripple' },
+  { a: 'M1', b: 'J1', t0: 27.2, t1: 27.9, kind: 'ripple' },
   { a: 'J1', b: 'I1', t0: 30.8, t1: 31.3, kind: 'dissolve' },
   { a: 'I1', b: 'W2', t0: 35.0, t1: 35.55, kind: 'wipe', seed: 5 },
   { a: 'W2', b: 'M2', t0: 40.5, t1: 41.0, kind: 'wipe', seed: 9 },
