@@ -37,7 +37,8 @@ export function buildBank(engine) {
   fw(16, 1.4, 0, .7); fw(16, 2.4, 0, 6.8); for (const x of [-7.5, -4.2, -1.6, 1.6, 4.2, 7.5]) fw(x === -1.6 || x === 1.6 ? .8 : 1.4, 4.2, x, 3.5);
   const facadeTop = add(facade, boxUV(17, .6, 1.2, 2), stoneM, [0, 8.1, .3]);
   add(facade, new THREE.PlaneGeometry(5, .9), new THREE.MeshStandardMaterial({ map: signTex('FIRST CITIZENS BANK', { w: 1200, h: 200, bg: '#e8e0cc', fg: '#2a3a2a', font: 'bold 100px Georgia', border: '#c8bca4', key: 'fb' }), roughness: .7 }), [0, 6.6, .26], { cast: false });
-  for (const x of [-5.85, -2.9, 2.9, 5.85]) add(facade, new THREE.PlaneGeometry(1.9, 4.2), glassM, [x, 3.5, 0], { cast: false });
+  const paneM = glassM.clone(); // the pane the BC crane flies through gets its own fadeable material
+  for (const x of [-5.85, -2.9, 2.9, 5.85]) add(facade, new THREE.PlaneGeometry(1.9, 4.2), x === 2.9 ? paneM : glassM, [x, 3.5, 0], { cast: false });
   for (const x of [-6.2, -2.4, 2.4, 6.2]) { add(scene, new THREE.CylinderGeometry(.32, .36, 6.8, 20), stoneM, [x, FL + 3.4, 7.3]); }
   // glass doors (pivot)
   const doors = []; for (const s of [-1, 1]) { const d = group(facade, [s * 1.2, FL, 0]); add(d, new THREE.BoxGeometry(1.15, 2.9, .05), glassM, [-s * .58, 1.45, 0], { cast: false }); for (const [w, h, x, y] of [[1.2, .08, 0, 2.9], [1.2, .08, 0, .04], [.06, 2.9, -.58, 1.45], [.06, 2.9, .58, 1.45]]) add(d, new THREE.BoxGeometry(w, h, .07), brass, [-s * .58 + x, y, 0]); add(d, new THREE.CylinderGeometry(.02, .02, .6, 8), brass, [-s * .95, 1.3, .07]); doors.push(d); }
@@ -151,6 +152,7 @@ export function buildBank(engine) {
     setCal(w) { if (w !== calWeek) { drawCal(w); calWeek = w; } }, flip, flipPage,
     setFlicker(k) { pend.forEach((p, i) => (p.material.emissiveIntensity = 2.2 * k * (i % 2 ? 1 : .7 + .3 * k))); warm1.intensity = 22 * k; warm2.intensity = 16 * k; },
     focusShadow(p, size = 9) { const d = sky.material.uniforms.sunDir.value; sun.position.set(p[0] + d.x * 30, p[1] + d.y * 30, p[2] + d.z * 30); sun.target.position.set(...p); const c = sun.shadow.camera; c.left = c.bottom = -size; c.right = c.top = size; c.updateProjectionMatrix(); },
-    update(t) { sky.material.uniforms.time.value = t; dust.userData.update(t); hands.rotation.z = -t * .05; hh2.rotation.z = -t * .6; },
+    setPane(k) { paneM.opacity = .18 * k; paneM.clearcoat = k; paneM.visible = k > .01; },
+    update(t) { this.setPane(1); sky.material.uniforms.time.value = t; dust.userData.update(t); hands.rotation.z = -t * .05; hh2.rotation.z = -t * .6; },
   };
 }

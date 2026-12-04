@@ -58,8 +58,9 @@ const BA = {
     { t: 6.6, pos: [1.35, 2.5, -1.35], look: [-.15, 1.85, -4.9], fov: 44, ap: .45, e: E.out },
     { t: 8.3, pos: [1.25, 2.45, -1.65], look: [-.15, 1.85, -4.9], fov: 42, ap: .45, e: E.inOut },
     // Dana MCU for the quote
-    { t: 8.7, pos: [.12, 2.0, -3.05], look: [0, 1.95, -4.9], fov: 38, ap: .6, e: E.inOutS },
-    { t: 11.4, pos: [.1, 2.0, -3.25], look: [0, 1.97, -4.9], fov: 36, ap: .6, e: E.linear },
+    // long-lens push past the hero's right shoulder (never crosses his card)
+    { t: 8.7, pos: [1.15, 2.12, -2.15], look: [0, 1.95, -4.9], fov: 25, ap: .6, e: E.inOutS },
+    { t: 11.4, pos: [1.05, 2.1, -2.35], look: [0, 1.97, -4.9], fov: 23.5, ap: .6, e: E.linear },
     // reverse on Hero (shrug)
     { t: 11.85, pos: [-.35, 1.95, -4.55], look: [.2, 1.85, -2.9], fov: 40, ap: .55, e: E.inOutS },
     { t: 12.7, pos: [-.3, 1.95, -4.4], look: [.2, 1.85, -2.9], fov: 39, ap: .55, e: E.linear },
@@ -165,7 +166,7 @@ const BC = {
   act(t, S) {
     const C = S.chars; show(C, ['hero', 'dana', 'raj', 'bev', 'b1', 'b2', 'b3', 'b4']); S.roll.visible = false; S.setCal(3); S.flip.visible = false; S.fall.visible = false; S.doors.forEach((d) => (d.rotation.y = 0));
     const fl = t > 29.75 && t < 30.8 ? (Math.sin(t * 47) > .2 ? .25 : 1) : 1; S.setFlicker(fl);
-    S.setTruck(12); const walking = walkTo(C.hero, [1.2, FL, 3.2], [.3, FL, -2.85], 25.9, 27.6, t); S.truck.position.set(C.hero.root.position.x - .75, FL, C.hero.root.position.z - .15); S.truck.rotation.set(0, .2, walking ? .25 : 0);
+    S.setPane(1 - ramp(t, 31.3, 32.1)); S.setTruck(12); const walking = walkTo(C.hero, [1.2, FL, 3.2], [.3, FL, -2.85], 25.9, 27.6, t); S.truck.position.set(C.hero.root.position.x - .75, FL, C.hero.root.position.z - .15); S.truck.rotation.set(0, .2, walking ? .25 : 0);
     P(C.hero, walking ? { expr: 'smug', ...walkPose(t * 1.9, 60, 20), handL: [-250, 470], flip: -1 } : poseAt([{ t: 27.6, p: { expr: 'smug', handL: [-150, 620] } }, { t: 29.85, p: { expr: 'curious', look: [-.8, 0], tilt: 8 } }, { t: 30.4, p: { expr: 'curious', look: [.8, 0], tilt: -6 } }], t), t, 1);
     // scatter: Raj ducks 27.0, Bev CLOSED 27.6, Dana speed-walks 28.2
     C.raj.root.position.set(-2.6, FL - 1.25 * E.in(ramp(t, 27.0, 27.25)), -4.9); P(C.raj, { expr: t < 26.6 ? 'neutral' : 'shock', look: [.6, 0], sy: t > 26.6 && t < 27 ? 1.06 : 1 }, t, 3);
