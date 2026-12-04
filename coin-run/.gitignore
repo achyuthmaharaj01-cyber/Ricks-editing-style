@@ -11,3 +11,4 @@ audio/vo16.wav
 audio/transcript_raw.json
 audio/transcribe.log
 __pycache__/
+node_modules
