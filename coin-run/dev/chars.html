@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../lib/three/three.module.js"}}</script>
+<style>body{margin:0;background:#7a8a9a}canvas{width:300px;display:inline-block}</style></head><body><div id="o"></div>
+<script type="module">
+import { Character, SPECS } from '../src/cast.js';
+const list=[['hero','smug',{itemR:'receipt',handR:[200,420]}],['hero','proud',{hat:'shadesDown',itemR:'drink',handR:[200,420]}],['dana','deadpan',{talk:.8}],['dana','wince',{sweat:1}],['teller2','shock',{}],['teller3','worried',{itemR:'closed',handR:[60,420]}],['pruitt','unsure',{handR:[60,200],bendR:-1}],['wife','refuse',{itemR:'coin',handR:[200,380],handL:[60,560]}],['driver','grin',{}],['hero','unsure',{handL:[-240,420],handR:[240,420],itemR:'card'}],['buyer1','grin',{}],['buyer2','deadpan',{}]];
+for(const [k,e,p] of list){ const c=new Character(SPECS[k],{res:.5}); c.draw({expr:e,...p}); document.getElementById('o').appendChild(c.cv); }
+window.ready=true;
+</script></body></html>
